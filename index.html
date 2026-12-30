@@ -1123,9 +1123,8 @@
     { x: 122, y: 326, w: 72, h: 52, type: 'copier' },
     { x: 36, y: 496, w: 110, h: 34, type: 'cabinet' },
 
-    // Hallway central island planters / legal bench
+    // Hallway central island planters (middle island_desk removed so corridor stays wide open)
     { x: 332, y: 400, w: 68, h: 42, type: 'plant_box' },
-    { x: 312, y: 604, w: 106, h: 50, type: 'island_desk' },
 
     // Lawyers' cubicles (2 desks with spacing)
     { x: 562, y: 328, w: 128, h: 56, type: 'work_desk' },
@@ -1783,7 +1782,7 @@
     document.getElementById('endScore').textContent = score;
     const baseUrl = new URL((location.protocol === 'http:' || location.protocol === 'https:') ? location.href : 'https://yoo070920-maker.github.io/-/');
     baseUrl.hash = '';
-    baseUrl.searchParams.set('v', '5');
+    baseUrl.searchParams.set('v', '6');
     const shareText = `${Math.floor(elapsed)}초동안 도망쳤어요! #변호사님칼국수먹어요\n${baseUrl}`;
     document.getElementById('sharePreview').textContent = shareText;
     const shareAnchor = document.getElementById('btnTwitterShare');
