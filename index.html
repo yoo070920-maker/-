@@ -844,8 +844,10 @@
   let rankPrevMode = null;
   let rankRequestId = 0;
 
+  const SEED_RANKINGS = [{"name": "최종현", "score": 15606, "time": 1560.6, "treats": 0, "key": "76569897-1d7a-4163-b980-f907ce55b0a8", "ts": 1798610894464}, {"name": "차주한", "score": 11432, "time": 923.2, "treats": 44, "key": "8db032fe-ffb7-4ff2-a7ec-163fc50fd89b", "ts": 1798620132091}, {"name": "차주한", "score": 10911, "time": 1091.1, "treats": 0, "key": "971a5803-c4dc-43b5-a60e-3efb252f4cb6", "ts": 1798621155737}, {"name": "장태식", "score": 9243, "time": 919.4, "treats": 1, "key": "9690b775-e60b-4e1a-91d2-5ccde1e42cfd", "ts": 1798622122594}, {"name": "ㄴㅂ", "score": 5829, "time": 582.9, "treats": 0, "key": "d697f77d-006e-4362-9c51-b8fb1cf66e4e", "ts": 1798622289370}, {"name": "차주한", "score": 5058, "time": 275.9, "treats": 46, "key": "22d8f808-58ec-4f8c-9fae-641540bb4365", "ts": 1798622114609}, {"name": "차주한", "score": 4649, "time": 215, "treats": 50, "key": "0a196416-a368-4008-ae42-6c2c7d9900ec", "ts": 1798621075107}, {"name": "허민우", "score": 4593, "time": 314.3, "treats": 29, "key": "a733d900-6d6c-48b9-b864-f3429709920a", "ts": 1798616750406}, {"name": "강민재", "score": 4430, "time": 433.1, "treats": 2, "key": "0870b790-34a7-4581-a360-526930f2b7a8", "ts": 1798616631219}, {"name": "이진우", "score": 4320, "time": 162, "treats": 54, "key": "2a941b56-de4f-4240-b035-9dba63a4b463", "ts": 1798608868886}];
+
   function loadLocalRankings() {
-    const items = [];
+    const items = SEED_RANKINGS.map(item => ({ ...item }));
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
