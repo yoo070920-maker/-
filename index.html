@@ -1261,6 +1261,19 @@
     return true;
   }
 
+  // Sweeps the dog's full collision circle against ALL walls & furniture (desks/tables/sofas/etc.)
+  function hasWalkLineOfSight(x1, y1, x2, y2, r = 20) {
+    const dist = Math.hypot(x2 - x1, y2 - y1);
+    const steps = Math.max(6, Math.ceil(dist / 10));
+    for (let i = 1; i < steps; i++) {
+      const t = i / steps;
+      const px = x1 + (x2 - x1) * t;
+      const py = y1 + (y2 - y1) * t;
+      if (!isWalkablePoint(px, py, r)) return false;
+    }
+    return true;
+  }
+
   // -----------------------------
   // Game State
   // -----------------------------
@@ -2011,12 +2024,12 @@
       }
     }
 
-    // Follow real BFS path around desks, walls, and doorways
+    // Follow real BFS path whenever ANY wall, desk, table, sofa, or plant blocks walking
     dog.pathTimer -= dt;
     let steerX = dog.targetX;
     let steerY = dog.targetY;
-    const directLOS = hasLineOfSight(dog.x, dog.y, dog.targetX, dog.targetY);
-    if (!directLOS) {
+    const directWalk = hasWalkLineOfSight(dog.x, dog.y, dog.targetX, dog.targetY, dog.r + 1);
+    if (!directWalk) {
       if (dog.pathTimer <= 0 || dog.path.length === 0) {
         dog.path = computeNavPath(dog.x, dog.y, dog.targetX, dog.targetY);
         dog.pathTimer = 0.22;
